@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Almighty Home — Garden Waste Collection</title>
+<style>
+  :root{
+    --bg:#0a130e;            /* near-black, green-tinted */
+    --bg-2:#0e1b14;
+    --panel:#13241b;         /* card surface */
+    --panel-2:#1a2e22;
+    --green:#1f7a54;
+    --green-deep:#13503b;
+    --green-soft:#5be59a;    /* bright accent */
+    --gold:#c9a24b;
+    --gold-soft:#e7c977;
+    --text:#ece8db;
+    --muted:#9aab9f;
+    --line:rgba(231,201,119,.16);
+    --shadow:0 22px 60px -26px rgba(0,0,0,.8);
+    --radius:18px;
+    --maxw:1140px;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-weight:700;
+    font-size:.98rem;padding:.85rem 1.6rem;border-radius:999px;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .15s ease,box-shadow .2s ease,background .2s ease,color .2s ease;white-space:nowrap}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#2a2008;
+    box-shadow:0 12px 28px -12px rgba(201,162,75,.7)}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(231,201,119,.5);color:var(--gold-soft)}
+  .btn-ghost:hover{background:rgba(231,201,119,.1)}
+  .btn-outline{border-color:var(--green-soft);color:var(--green-soft)}
+  .btn-outline:hover{background:var(--green);color:#fff;border-color:var(--green)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(8,16,11,.86);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:.7rem;color:var(--text)}
+  .brand img{height:38px;width:auto}
+  .brand b{font-family:var(--serif);font-size:1.16rem;font-weight:600;letter-spacing:.02em;color:var(--gold-soft)}
+  .nav-links{display:flex;align-items:center;gap:1.6rem}
+  .nav-links a{color:rgba(236,232,219,.8);font-size:.92rem;font-weight:500}
+  .nav-links a:hover{color:var(--gold-soft)}
+  .nav-links .btn{padding:.6rem 1.2rem}
+  .nav-links a.btn-gold,.nav-links a.btn-gold:hover{color:#2a2008}
+  .nav-toggle{display:none;background:none;border:0;color:var(--gold-soft);font-size:1.5rem;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(rgba(7,15,10,.82),rgba(8,18,12,.7)),
+      url('assets/hero-garden-throne.jpg') center/cover fixed no-repeat}
+  .hero-inner{position:relative;z-index:2;padding:96px 0 104px;max-width:680px;margin:0 auto;text-align:center}
+  .hero h1{font-size:clamp(2.7rem,5.4vw,4.5rem);color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+  .hero h1 .gold{color:var(--gold-soft);font-style:italic}
+  .hero p.lead{font-size:1.2rem;color:rgba(236,232,219,.9);max-width:34ch;margin:1.2rem auto 2rem}
+  .trust{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.6rem;
+    background:rgba(231,201,119,.1);border:1px solid rgba(231,201,119,.3);
+    padding:.5rem .95rem;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--gold-soft)}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+
+  /* sections */
+  section{padding:88px 0}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 52px}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:.5rem 0 .6rem;color:var(--text)}
+  .section-head p{color:var(--muted);font-size:1.06rem}
+
+  /* pricing */
+  #pricing{background:var(--bg-2)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
+    display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
+  .tier.feature{border:2px solid var(--gold);transform:translateY(-6px);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  .tier .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#2a2008;font-weight:800;
+    font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .9rem;border-radius:999px}
+  .tier h3{font-size:1.35rem;display:flex;align-items:center;gap:.5rem;color:var(--text)}
+  .tier .sub{color:var(--muted);font-size:.92rem;margin:.3rem 0 1.1rem;min-height:3.4em}
+  .price{display:flex;align-items:baseline;gap:.35rem;margin-bottom:.2rem}
+  .price .amt{font-family:var(--serif);font-size:3rem;font-weight:600;color:var(--gold-soft);line-height:1}
+  .price .per{color:var(--muted);font-size:.95rem;font-weight:600}
+  .save{display:inline-block;font-size:.82rem;font-weight:700;color:var(--green-soft);
+    background:rgba(91,229,154,.12);padding:.2rem .6rem;border-radius:999px;margin-bottom:1.1rem}
+  .tier ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.6rem}
+  .tier li{display:flex;gap:.6rem;font-size:.95rem;color:rgba(236,232,219,.86)}
+  .tier li .ck{color:var(--green-soft);font-weight:800;flex-shrink:0}
+  .tier .btn{width:100%;justify-content:center;margin-top:auto}
+  .pricing-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:26px}
+
+  /* how it works — server throne background */
+  #how{position:relative;color:#fff;
+    background:linear-gradient(rgba(7,15,10,.9),rgba(9,22,16,.94)),
+      url('assets/server-throne.jpg') center/cover fixed no-repeat}
+  #how .section-head h2{color:#fff}
+  #how .section-head p{color:rgba(236,232,219,.75)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .step{background:rgba(13,29,21,.72);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;backdrop-filter:blur(4px)}
+  .step .num{font-family:var(--serif);font-size:2.4rem;color:var(--gold-soft);line-height:1;margin-bottom:.4rem}
+  .step h3{font-size:1.25rem;color:#fff;margin-bottom:.5rem}
+  .step p{color:rgba(236,232,219,.78);font-size:.96rem;margin:0}
+
+  /* intelligence */
+  .intel{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .intel-feature{display:flex;gap:.9rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .intel-feature:last-child{border-bottom:0}
+  .intel-feature .ico{font-size:1.4rem;flex-shrink:0}
+  .intel-feature b{display:block;font-family:var(--sans);font-size:1rem;color:var(--text)}
+  .intel-feature span{color:var(--muted);font-size:.93rem}
+  .bonus{display:inline-block;background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    color:#2a2008;font-weight:800;padding:.5rem 1rem;border-radius:999px;margin-top:18px;font-size:.92rem}
+
+  /* why */
+  #why{background:var(--bg-2)}
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .why .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;text-align:center}
+  .why .card .ico{font-size:2rem;margin-bottom:.6rem}
+  .why .card h3{font-size:1.12rem;margin-bottom:.5rem;color:var(--text)}
+  .why .card p{color:var(--muted);font-size:.92rem;margin:0}
+
+  /* faq */
+  .faq-list{max-width:780px;margin:0 auto;display:grid;gap:14px}
+  .faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    background:none;border:0;padding:20px 22px;font-family:var(--sans);font-size:1.04rem;font-weight:600;
+    color:var(--text);cursor:pointer;text-align:left}
+  .faq .plus{font-size:1.4rem;color:var(--gold);transition:transform .25s ease;flex-shrink:0}
+  .faq.open .plus{transform:rotate(45deg)}
+  .faq .ans{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq .ans p{padding:0 22px 20px;margin:0;color:var(--muted);font-size:.96rem}
+
+  /* booking */
+  #book{background:linear-gradient(180deg,var(--green-deep),var(--bg)) }
+  .book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:start}
+  .book-intro h2{font-size:clamp(2rem,4vw,3rem);color:#fff;margin-bottom:.6rem}
+  .book-intro p{color:rgba(236,232,219,.82);margin:0 0 1.4rem}
+  .book-intro ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+  .book-intro li{display:flex;gap:.6rem;color:rgba(236,232,219,.9);font-size:.96rem}
+  .book-intro li .ck{color:var(--green-soft);font-weight:800}
+  .book-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;box-shadow:var(--shadow)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.84rem;font-weight:600;color:var(--gold-soft);margin-bottom:.4rem}
+  .field input,.field select,.field textarea{width:100%;background:var(--bg-2);color:var(--text);
+    border:1px solid var(--line);border-radius:11px;padding:.8rem .9rem;font-family:var(--sans);
+    font-size:.98rem;transition:border-color .2s ease}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .field textarea{resize:vertical;min-height:74px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pay-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pay-opt{position:relative;display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);
+    border-radius:12px;padding:.85rem .9rem;cursor:pointer;background:var(--bg-2);
+    transition:border-color .2s ease,background .2s ease}
+  .pay-opt:hover{border-color:rgba(231,201,119,.4)}
+  .pay-opt input{position:absolute;opacity:0;pointer-events:none}
+  .pay-opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;
+    display:grid;place-items:center;transition:border-color .2s ease}
+  .pay-opt .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);
+    transform:scale(0);transition:transform .15s ease}
+  .pay-opt.sel{border-color:var(--gold);background:rgba(231,201,119,.07)}
+  .pay-opt.sel .dot{border-color:var(--gold)}
+  .pay-opt.sel .dot::after{transform:scale(1)}
+  .pay-opt .ptxt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .pay-opt .ptxt b{font-size:.92rem;color:var(--text)}
+  .pay-opt .ptxt span{font-size:.76rem;color:var(--muted)}
+  .pay-opt .stripe{margin-left:auto;flex-shrink:0}
+  .book-card .btn{width:100%;justify-content:center;margin-top:6px;font-size:1.05rem;padding:1rem}
+  .book-success{display:none;text-align:center;padding:18px 0}
+  .book-success .ico{font-size:3rem}
+  .book-success h3{font-size:1.5rem;color:var(--gold-soft);margin:.4rem 0}
+  .book-success p{color:var(--muted)}
+  .form-note{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center}
+
+  /* footer */
+  footer{background:#070f0a;color:rgba(236,232,219,.65);padding:46px 0;font-size:.9rem;
+    border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+  .foot .brand b{color:var(--gold-soft)}
+  .foot-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+  .foot a:hover{color:var(--gold-soft)}
+
+  @media(max-width:900px){
+    .intel,.book-grid{grid-template-columns:1fr;gap:28px}
+    .why{grid-template-columns:repeat(2,1fr)}
+    .tiers,.steps{grid-template-columns:1fr}
+    .tier.feature{transform:none}
+    #how,.hero{background-attachment:scroll}
+  }
+  @media(max-width:680px){
+    .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;
+      align-items:flex-start;gap:0;background:var(--bg-2);padding:8px 22px 18px;border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;width:100%;border-bottom:1px solid var(--line)}
+    .nav-links .btn{width:100%;justify-content:center;margin-top:10px}
+    .why{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    section{padding:62px 0}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/mah-logo.png" alt="My Almighty Home logo">
+      <b>My Almighty Home</b>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <nav class="nav-links" id="navlinks">
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it Works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold" href="#book">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="trust">🏰 Trusted by 2,500+ Kingdoms</div>
+    <h1>Your Home,<br><span class="gold">Your Kingdom</span></h1>
+    <p class="lead">Subscribe once. SMS reminders. Never think about garden waste again.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#book">Book Your Collection →</a>
+      <a class="btn btn-ghost" href="#pricing">See Pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Garden Waste, Sorted</div>
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Pick how you want to pay. Same reliable service, no hidden fees, free cancellation with 10+ days notice.</p>
+    </div>
+    <div class="tiers">
+
+      <!-- Single -->
+      <div class="tier">
+        <h3>🗓️ Single Collection</h3>
+        <p class="sub">Pay as you go. Perfect for an occasional clean-up with zero commitment.</p>
+        <div class="price"><span class="amt">$31</span><span class="per">/ collection</span></div>
+        <span class="save">No commitment</span>
+        <ul>
+          <li><span class="ck">✓</span> One-off pickup, book when you need it</li>
+          <li><span class="ck">✓</span> SMS notifications included</li>
+          <li><span class="ck">✓</span> Professional disposal</li>
+          <li><span class="ck">✓</span> No subscription, no lock-in</li>
+        </ul>
+        <button class="btn btn-gold" onclick="selectPlan('single')">Book a Collection</button>
+      </div>
+
+      <!-- 1 Month (featured) -->
+      <div class="tier feature">
+        <span class="tag">Most Popular</span>
+        <h3>👑 1 Month</h3>
+        <p class="sub">4 collections over one month. The easy way to stay on top of it — Kingdom Intelligence included.</p>
+        <div class="price"><span class="amt">$108</span><span class="per">/ month</span></div>
+        <span class="save">4 pickups · $27 each · save $4 per collection</span>
+        <ul>
+          <li><span class="ck">✓</span> 4 collections per month</li>
+          <li><span class="ck">✓</span> $19/mo Kingdom Intelligence included</li>
+          <li><span class="ck">✓</span> Priority routing &amp; pickup windows</li>
+          <li><span class="ck">✓</span> Auto-billed by Stripe, cancel anytime</li>
+        </ul>
+        <button class="btn btn-gold" onclick="selectPlan('month1')">Start 1-Month Plan</button>
+      </div>
+
+      <!-- 3 Months -->
+      <div class="tier">
+        <span class="tag" style="background:linear-gradient(180deg,#9ddcb8,var(--green));color:#06281b">Best Value</span>
+        <h3>🛡️ 3 Months</h3>
+        <p class="sub">12 collections over three months, prepaid. The lowest price per pickup in the kingdom.</p>
+        <div class="price"><span class="amt">$288</span><span class="per">/ quarter</span></div>
+        <span class="save">12 pickups · $24 each · save $7 per collection</span>
+        <ul>
+          <li><span class="ck">✓</span> 12 collections over 3 months</li>
+          <li><span class="ck">✓</span> Kingdom Intelligence included</li>
+          <li><span class="ck">✓</span> Best per-collection price (~23% off)</li>
+          <li><span class="ck">✓</span> Renews quarterly, cancel anytime</li>
+        </ul>
+        <button class="btn btn-gold" onclick="selectPlan('month3')">Start 3-Month Plan</button>
+      </div>
+
+    </div>
+    <p class="pricing-note">All prices in AUD and include GST. Discounts (volume, loyalty, special arrangement) apply automatically on your Stripe invoice. No lock-in contracts — cancel anytime with 10+ days notice.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Three Steps to Order</div>
+      <h2>How It Works</h2>
+      <p>From signup to relaxing — we handle the rest of the kingdom's chores.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Subscribe</h3>
+        <p>Choose single, 1-month, or 3-month. Enter your details and pay securely through Stripe.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Get Notified</h3>
+        <p>We send an SMS 10 days before your pickup, plus a reminder the day before. No apps to install.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Relax</h3>
+        <p>Leave your bag out by 7am on pickup day. We collect it and Stripe handles the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KINGDOM INTELLIGENCE -->
+<section>
+  <div class="wrap intel">
+    <div>
+      <div class="eyebrow">Included Free</div>
+      <h2 style="font-size:clamp(1.9rem,3.6vw,2.6rem);margin:.5rem 0 .8rem;color:var(--text)">Kingdom Intelligence</h2>
+      <p style="color:var(--muted)">Every subscription includes free access to our AI home assistant — the brain for your kingdom.</p>
+      <span class="bonus">🎁 $19/month of value included</span>
+    </div>
+    <div>
+      <div class="intel-feature"><span class="ico">🧠</span><div><b>AI that learns your home</b><span>Natural conversations about maintenance, repairs, and improvements.</span></div></div>
+      <div class="intel-feature"><span class="ico">📄</span><div><b>Smart document storage</b><span>Upload manuals, warranties, photos, and receipts in one place.</span></div></div>
+      <div class="intel-feature"><span class="ico">🌤️</span><div><b>Kingdom weather alerts</b><span>Tailored alerts for watering, cyclones, and frost.</span></div></div>
+      <div class="intel-feature"><span class="ico">🔔</span><div><b>Proactive reminders</b><span>Predictive maintenance based on your home's data.</span></div></div>
+      <div class="intel-feature"><span class="ico">🏠</span><div><b>Connects to your services</b><span>Garden waste, plumbing, electrical, solar, and more.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Royal Difference</div>
+      <h2>Why My Almighty Home?</h2>
+    </div>
+    <div class="why">
+      <div class="card"><div class="ico">🚛</div><h3>Operational Excellence</h3><p>Advanced route optimization means reliable service and faster pickups.</p></div>
+      <div class="card"><div class="ico">🌿</div><h3>Local Trust</h3><p>2,500+ homes across many suburbs already trust us with their garden waste.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Simple Communication</h3><p>SMS keeps you informed — no inbox clutter, no app to install.</p></div>
+      <div class="card"><div class="ico">💚</div><h3>Service Quality</h3><p>Professional disposal that's easy, reliable, and environmentally responsible.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Answers</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq">
+        <button onclick="toggleFaq(this)">How does billing work?<span class="plus">+</span></button>
+        <div class="ans"><p>Single collections are paid upfront ($31). The 1-Month plan is billed monthly and the 3-Month plan is prepaid quarterly, both handled automatically by Stripe. Any discounts you qualify for appear automatically on your invoice — transparent, no surprises.</p></div>
+      </div>
+      <div class="faq">
+        <button onclick="toggleFaq(this)">What if I need to cancel or skip a pickup?<span class="plus">+</span></button>
+        <div class="ans"><p>Cancel anytime with 10+ days notice before your next pickup — completely free, no penalties. Just reply to our SMS or contact us. On recurring plans you can also pause, and your next collection date simply moves forward.</p></div>
+      </div>
+      <div class="faq">
+        <button onclick="toggleFaq(this)">What areas do you service?<span class="plus">+</span></button>
+        <div class="ans"><p>We service 37 suburbs across Brisbane and surrounding areas. When you book we'll confirm your address is in our service area. We're constantly expanding routes based on demand.</p></div>
+      </div>
+      <div class="faq">
+        <button onclick="toggleFaq(this)">Which plan should I choose?<span class="plus">+</span></button>
+        <div class="ans"><p>Pick Single for occasional clean-ups, the 1-Month plan (4 pickups) for steady, regular collection, and the 3-Month plan (12 pickups) for the lowest price per pickup. You can switch plans anytime — the more you commit, the better the per-collection price gets.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="wrap book-grid">
+    <div class="book-intro">
+      <div class="eyebrow">Claim Your Kingdom</div>
+      <h2>Book Your Collection</h2>
+      <p>Tell us where and when. We'll text you to confirm your first pickup and your service area. Payment is processed securely by Stripe after you confirm.</p>
+      <ul>
+        <li><span class="ck">✓</span> SMS reminders before every pickup</li>
+        <li><span class="ck">✓</span> Free cancellation with 10+ days notice</li>
+        <li><span class="ck">✓</span> No hidden fees, ever</li>
+        <li><span class="ck">✓</span> Kingdom Intelligence on every plan</li>
+      </ul>
+    </div>
+
+    <div class="book-card">
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="field">
+          <label for="bf-name">Full name</label>
+          <input id="bf-name" name="name" type="text" placeholder="Jane Citizen" required>
+        </div>
+        <div class="field">
+          <label for="bf-mobile">Mobile number (for SMS)</label>
+          <input id="bf-mobile" name="mobile" type="tel" placeholder="04xx xxx xxx" required>
+        </div>
+        <div class="field">
+          <label for="bf-email">Email address</label>
+          <input id="bf-email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="bf-address">Address</label>
+          <input id="bf-address" name="address" type="text" placeholder="123 Garden St, Suburb, QLD" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bf-plan">Plan</label>
+            <select id="bf-plan" name="plan" required>
+              <option value="single">Single Collection — $31</option>
+              <option value="month1" selected>1 Month (4 pickups) — $108</option>
+              <option value="month3">3 Months (12 pickups) — $288</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bf-date">Preferred start date</label>
+            <input id="bf-date" name="date" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Payment method</label>
+          <div class="pay-options">
+            <label class="pay-opt sel" id="opt-online">
+              <input type="radio" name="payment" value="online" checked>
+              <span class="dot"></span>
+              <span class="ptxt"><b>Pay Online</b><span>Secure card payment</span></span>
+              <svg class="stripe" width="50" height="22" viewBox="0 0 50 22" role="img" aria-label="Stripe">
+                <rect width="50" height="22" rx="5" fill="#635BFF"></rect>
+                <text x="25" y="15.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="#fff">stripe</text>
+              </svg>
+            </label>
+            <label class="pay-opt" id="opt-offline">
+              <input type="radio" name="payment" value="offline">
+              <span class="dot"></span>
+              <span class="ptxt"><b>Pay Offline</b><span>At first pickup</span></span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bf-notes">Notes (optional)</label>
+          <textarea id="bf-notes" name="notes" placeholder="Gate code, bin location, anything we should know..."></textarea>
+        </div>
+        <button class="btn btn-gold" type="submit">Book Your Collection →</button>
+      </form>
+
+      <div class="book-success" id="bookSuccess">
+        <div class="ico">👑</div>
+        <h3>Booking received!</h3>
+        <p id="bookSummary"></p>
+        <p>We'll text you shortly to confirm your pickup and service area.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/mah-logo.png" alt="My Almighty Home logo" style="height:30px"> <b>My Almighty Home</b></a>
+    <div class="foot-links">
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book">Book Now</a>
+    </div>
+    <span>© 2026 My Almighty Home. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  var PLAN_LABELS = {
+    single:"Single Collection ($31)",
+    month1:"1 Month · 4 pickups ($108)",
+    month3:"3 Months · 12 pickups ($288)"
+  };
+  // pricing buttons preselect a plan, then jump to the form
+  function selectPlan(plan){
+    var sel = document.getElementById('bf-plan');
+    if(sel) sel.value = plan;
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ document.getElementById('bf-name').focus(); }, 500);
+  }
+  function submitBooking(e){
+    e.preventDefault();
+    var name = document.getElementById('bf-name').value.trim();
+    var plan = document.getElementById('bf-plan').value;
+    var date = document.getElementById('bf-date').value;
+    var pay = document.querySelector('input[name="payment"]:checked').value;
+    var payLabel = pay === 'online' ? 'paying online via Stripe' : 'paying offline at first pickup';
+    document.getElementById('bookingForm').style.display = 'none';
+    var nice = date ? new Date(date).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : '';
+    document.getElementById('bookSummary').textContent =
+      'Thanks ' + name + ' — your ' + PLAN_LABELS[plan] + ' is requested' + (nice ? ' starting ' + nice : '') + ', ' + payLabel + '.';
+    document.getElementById('bookSuccess').style.display = 'block';
+    document.getElementById('bookSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  // payment method selected-state styling
+  document.querySelectorAll('input[name="payment"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      document.getElementById('opt-online').classList.toggle('sel', document.querySelector('input[name="payment"][value="online"]').checked);
+      document.getElementById('opt-offline').classList.toggle('sel', document.querySelector('input[name="payment"][value="offline"]').checked);
+    });
+  });
+  function toggleFaq(btn){
+    var item = btn.parentElement, ans = item.querySelector('.ans');
+    var isOpen = item.classList.toggle('open');
+    ans.style.maxHeight = isOpen ? ans.scrollHeight + 'px' : 0;
+  }
+  document.querySelectorAll('#navlinks a').forEach(function(a){
+    a.addEventListener('click',function(){ document.getElementById('navlinks').classList.remove('open'); });
+  });
+  // set min booking date to today
+  (function(){
+    var d = new Date().toISOString().split('T')[0];
+    var el = document.getElementById('bf-date'); if(el) el.min = d;
+  })();
+</script>
+</body>
+</html>
